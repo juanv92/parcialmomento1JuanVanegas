@@ -27,4 +27,31 @@ def ejecutar_sistema():
             empleados.append(empleado)
             print(f"Empleado {nombre} registrado con éxito.")
 
-        
+        elif opcion == "2":
+            if not empleados:
+                print("No hay empleados registrados.")
+                continue
+            
+            print("\n--- RESULTADOS DE NÓMINA ---")
+            for emp in empleados:
+                # Proporcional según días trabajados
+                sueldo_ganado = (emp["salario_base"] / 30) * emp["dias_trabajados"]
+                
+                # Regla de Negocio: Auxilio de Transporte
+                if emp["salario_base"] < (salario_minimo * 2):
+                    transporte = (auxilio_transporte / 30) * emp["dias_trabajados"]
+                else:
+                    transporte = 0
+                
+                # Deducciones (8%)
+                descuento_ley = sueldo_ganado * 0.08
+                
+                # Total a Pagar
+                total_pagar = sueldo_ganado + transporte - descuento_ley
+                
+                print(f"Empleado: {emp['nombre']}")
+                print(f"  > Sueldo devengado: ${sueldo_ganado:,.0f}")
+                print(f"  > Auxilio Transporte: ${transporte:,.0f}")
+                print(f"  > Deducciones (8%): ${descuento_ley:,.0f}")
+                print(f"  > TOTAL NETO: ${total_pagar:,.0f}")
+                print("-" * 30)
