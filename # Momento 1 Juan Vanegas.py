@@ -55,3 +55,12 @@ def ejecutar_sistema():
                 print(f"  > Deducciones (8%): ${descuento_ley:,.0f}")
                 print(f"  > TOTAL NETO: ${total_pagar:,.0f}")
                 print("-" * 30)
+
+        elif opcion == "3":
+            print("Saliendo del sistema...")
+            break
+        else:
+            print("Opción no válida.")
+
+if __name__ == "_main_":
+    ejecutar_sistema()
